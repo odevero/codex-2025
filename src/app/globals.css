@@ -1,0 +1,1478 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  font-family: 'PT Sans', sans-serif;
+}
+
+body.font-override-code {
+  @apply font-code;
+}
+body.font-override-title {
+  @apply font-title;
+}
+
+.font-effect-lobster { @apply font-lobster; }
+.font-effect-indie-flower { @apply font-indie-flower; }
+.font-effect-press-start { @apply font-press-start; }
+.font-effect-pacifico { @apply font-pacifico; }
+
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+@keyframes blink-status {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+.status-ready-blink {
+  animation: blink-status 2s infinite ease-in-out;
+}
+
+
+body.coder-mode-active .app-header-title-text::after,
+body.coder-mode-active .resume-section-title::after,
+body.coder-mode-active .resume-header-title::after,
+body.coder-mode-active .resume-header-subtitle::after,
+body.coder-mode-active .resume-section .accordion-content > p::after, /* Summary in ResumeDisplay */
+body.coder-mode-active .resume-section .accordion-content ul li::after, /* Experience/Projects lists */
+body.coder-mode-active .profile-oracle-box .prose p::after, /* AI Search results paragraphs */
+body.coder-mode-active .profile-oracle-box .prose li::after /* AI Search results lists */
+ {
+  content: '_';
+  animation: blink 1s infinite;
+  font-weight: bold;
+  margin-left: 2px;
+  display: inline-block; /* Ensures it doesn't break line flow */
+  vertical-align: baseline; /* Aligns with text baseline */
+}
+
+@keyframes no-no-shake {
+  0%, 100% { transform: translateX(0); }
+  25%, 75% { transform: translateX(-2px); }
+  50% { transform: translateX(2px); }
+}
+
+body.foolish-mode-active p:hover,
+body.foolish-mode-active h1:hover,
+body.foolish-mode-active h2:hover,
+body.foolish-mode-active h3:hover,
+body.foolish-mode-active li:hover,
+body.foolish-mode-active button:hover:not(.no-shake), /* Add .no-shake to buttons you don't want to shake */
+body.foolish-mode-active a:hover {
+  animation: no-no-shake 0.2s cubic-bezier(.36,.07,.19,.97); /* Shortened duration, removed 'both' */
+}
+
+
+.sparkle {
+  position: fixed;
+  pointer-events: none;
+  color: hsl(var(--accent)); 
+  font-size: 1.2rem;
+  opacity: 0;
+  animation: sparkle-animation 0.7s ease-out forwards;
+  z-index: 9999;
+}
+
+@keyframes sparkle-animation {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--sparkle-end-translate-x), var(--sparkle-end-translate-y)) scale(0.5);
+  }
+}
+
+body.body-theme-world {
+  font-family: var(--font-merriweather);
+  font-size: 1.05rem; /* Slightly larger base font */
+  font-weight: 400;
+  background-image: linear-gradient(180deg, hsl(var(--world-sky-start) / 0.6), hsl(var(--world-sky-end) / 0.4)), linear-gradient(180deg, hsl(var(--background)) 70%, hsl(var(--world-ground)) 100%);
+  background-attachment: fixed;
+}
+
+.body-theme-world .font-headline,
+.body-theme-world .resume-header-title,
+.body-theme-world .resume-section-title {
+   font-family: 'Playfair Display', serif !important; 
+   font-weight: 400 !important; /* Less bold */
+}
+
+.body-theme-world .resume-header-title {
+  font-size: 2.25rem; /* Larger */
+}
+@media (min-width: 768px) {
+  .body-theme-world .resume-header-title {
+    font-size: 2.75rem; /* Larger for md screens */
+  }
+}
+
+.body-theme-world .resume-section-title {
+   font-size: 1.65rem; /* Larger */
+}
+
+@keyframes handshake-animation {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  25% { transform: scale(1.2) rotate(-5deg); }
+  50% { transform: scale(1.2) rotate(5deg); }
+  75% { transform: scale(1.2) rotate(-5deg); }
+}
+
+.animate-handshake {
+  animation: handshake-animation 0.6s ease-in-out;
+  display: inline-block; /* Needed for transform to work correctly */
+}
+
+body.body-font-enlarged {
+  font-size: 1.15rem; /* Or use em: 1.1em */
+}
+/* Ensure it overrides theme-world specific font-size if necessary, or combine logic */
+body.body-font-enlarged.body-theme-world {
+  font-size: 1.2rem; /* Example: slightly larger for world theme when enlarged */
+}
+
+@keyframes fly-across-loop {
+  0% {
+    transform: translateX(0); 
+    opacity: 1;
+  }
+  90% {
+    opacity: 1; 
+  }
+  100% {
+    transform: translateX(calc(100vw + 300px)); 
+    opacity: 1; 
+  }
+}
+
+
+@keyframes spin-food {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-fly-across-slow { animation: fly-across-loop 12s linear forwards; } 
+.animate-fly-across-medium { animation: fly-across-loop 5s linear forwards; }
+.animate-fly-across-fast { animation: fly-across-loop 3s linear forwards; }
+
+.animate-spin-food-slow { animation: spin-food 3s linear infinite; }
+.animate-spin-food-medium { animation: spin-food 2s linear infinite; }
+.animate-spin-food-fast { animation: spin-food 1s linear infinite; }
+
+
+html.theme-hungry .card-in-section {
+  @apply bg-card/75 backdrop-blur-[3px] border border-white/20 z-10;
+  position: relative; 
+}
+
+html.theme-hungry .card-in-section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: inherit; 
+  background: linear-gradient(
+    135deg,
+    hsla(0,0%,100%,0.12) 0%, 
+    hsla(0,0%,100%,0.03) 35%, 
+    hsla(0,0%,100%,0) 50%     
+  );
+  pointer-events: none;
+  z-index: 1; 
+}
+
+html.theme-hungry .card-in-section > * {
+  position: relative;
+  z-index: 2;
+}
+
+@keyframes animated-gradient-dreamer {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.dreamer-header-active {
+  background: linear-gradient(45deg, 
+    hsl(var(--primary)), 
+    hsl(var(--secondary)), 
+    hsl(var(--accent)), 
+    hsl(var(--secondary)), 
+    hsl(var(--primary))
+  );
+  background-size: 400% 400%;
+  animation: animated-gradient-dreamer 10s ease infinite;
+}
+
+
+@layer base {
+  :root {
+    --background: 208 100% 97%; 
+    --foreground: 215 25% 27%; 
+
+    --card: 0 0% 100%; 
+    --card-foreground: 215 25% 27%;
+
+    --popover: 0 0% 100%; 
+    --popover-foreground: 215 25% 27%;
+
+    --primary: 220 79% 66%; 
+    --primary-foreground: 210 40% 98%; 
+
+    --secondary: 220 60% 80%; 
+    --secondary-foreground: 215 25% 27%;
+
+    --muted: 220 50% 90%; 
+    --muted-foreground: 215 20% 50%; 
+
+    --accent: 33 100% 64%; 
+    --accent-foreground: 30 90% 15%; 
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 220 50% 88%; 
+    --input: 220 50% 92%; 
+    --ring: 220 79% 66%; 
+
+    
+    --chart-1: 220 79% 66%; 
+    --chart-2: 33 100% 64%; 
+    --chart-3: 197 37% 24%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+
+    
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+
+    --font-lobster: 'Lobster', cursive;
+    --font-indie-flower: 'Indie Flower', cursive;
+    --font-press-start: 'Press Start 2P', cursive;
+    --font-pacifico: 'Pacifico', cursive;
+    --font-merriweather: 'Merriweather', serif;
+    --font-playfair-display: 'Playfair Display', serif;
+
+    /* Dropdown specific variables */
+    --dropdown-background: 0 0% 100%;
+    --dropdown-foreground: 215 25% 20%;
+    --dropdown-border: 220 13% 88%;
+    --dropdown-input-background: 0 0% 96%;
+    --dropdown-input-foreground: 215 25% 20%;
+    --dropdown-input-border: 220 13% 91%;
+  }
+
+  .dark {
+    
+    --background: 222 47% 11%;
+    --foreground: 210 40% 98%;
+
+    --card: 222 47% 11%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222 47% 11%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 217 91% 60%; 
+    --primary-foreground: 222 47% 11%;
+
+    --secondary: 217 33% 18%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217 33% 18%;
+    --muted-foreground: 210 40% 90%;
+
+    --accent: 33 100% 70%; 
+    --accent-foreground: 30 90% 10%;
+
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217 33% 22%;
+    --input: 217 33% 22%;
+    --ring: 217 91% 60%;
+
+    --chart-1: 217 91% 60%;
+    --chart-2: 33 100% 70%;
+    --chart-3: 197 37% 24%; 
+    --chart-4: 43 74% 66%;  
+    --chart-5: 27 87% 67%;  
+
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+
+    /* Dropdown specific variables */
+    --dropdown-background: 222 47% 11%;
+    --dropdown-foreground: 210 40% 98%;
+    --dropdown-border: 217 33% 22%;
+    --dropdown-input-background: 222 47% 15%;
+    --dropdown-input-foreground: 210 40% 98%;
+    --dropdown-input-border: 217 33% 25%;
+  }
+
+  .theme-basic-greyscale {
+    --background: 0 0% 97%;
+    --foreground: 0 0% 20%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 20%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 20%;
+    --primary: 0 0% 45%; 
+    --primary-foreground: 0 0% 98%;
+    --secondary: 0 0% 75%;
+    --secondary-foreground: 0 0% 25%;
+    --muted: 0 0% 90%;
+    --muted-foreground: 0 0% 50%;
+    --accent: 0 0% 60%; 
+    --accent-foreground: 0 0% 10%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 88%;
+    --input: 0 0% 92%;
+    --ring: 0 0% 55%;
+    --chart-1: 0 0% 50%;
+    --chart-2: 0 0% 65%;
+    --chart-3: 0 0% 35%;
+    --chart-4: 0 0% 80%;
+    --chart-5: 0 0% 55%;
+    /* Dropdown specific variables */
+    --dropdown-background: 0 0% 100%;
+    --dropdown-foreground: 215 25% 20%;
+    --dropdown-border: 220 13% 88%;
+    --dropdown-input-background: 0 0% 96%;
+    --dropdown-input-foreground: 215 25% 20%;
+    --dropdown-input-border: 220 13% 91%;
+  }
+
+  .theme-basic-greyscale.dark {
+    --background: 0 0% 10%;
+    --foreground: 0 0% 85%;
+    --card: 0 0% 10%;
+    --card-foreground: 0 0% 85%;
+    --popover: 0 0% 10%;
+    --popover-foreground: 0 0% 85%;
+    --primary: 0 0% 65%;
+    --primary-foreground: 0 0% 5%;
+    --secondary: 0 0% 35%;
+    --secondary-foreground: 0 0% 80%;
+    --muted: 0 0% 20%;
+    --muted-foreground: 0 0% 60%;
+    --accent: 0 0% 50%;
+    --accent-foreground: 0 0% 95%;
+    --destructive: 0 70% 40%;
+    --destructive-foreground: 0 0% 90%;
+    --border: 0 0% 25%;
+    --input: 0 0% 18%;
+    --ring: 0 0% 60%;
+    --chart-1: 0 0% 60%;
+    --chart-2: 0 0% 45%;
+    --chart-3: 0 0% 75%;
+    --chart-4: 0 0% 30%;
+    --chart-5: 0 0% 55%;
+    /* Dropdown specific variables */
+    --dropdown-background: 222 47% 11%;
+    --dropdown-foreground: 210 40% 98%;
+    --dropdown-border: 217 33% 22%;
+    --dropdown-input-background: 222 47% 15%;
+    --dropdown-input-foreground: 210 40% 98%;
+    --dropdown-input-border: 217 33% 25%;
+  }
+
+  .theme-basic-white {
+    --background: 0 0% 100%; 
+    --foreground: 0 0% 0%; 
+    --card: 0 0% 100%; 
+    --card-foreground: 0 0% 0%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 0%;
+    --primary: 0 0% 100%; 
+    --primary-foreground: 0 0% 0%; 
+    --secondary: 0 0% 100%; 
+    --secondary-foreground: 0 0% 0%; 
+    --muted: 0 0% 95%; 
+    --muted-foreground: 0 0% 10%; 
+    --accent: 0 0% 0%; 
+    --accent-foreground: 0 0% 100%; 
+    --destructive: 0 84% 40%; 
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 0%; 
+    --input: 0 0% 100%; 
+    --ring: 0 0% 0%; 
+    --chart-1: 0 0% 20%;
+    --chart-2: 0 0% 40%;
+    --chart-3: 0 0% 60%;
+    --chart-4: 0 0% 70%;
+    --chart-5: 0 0% 80%;
+    /* Dropdown specific variables */
+    --dropdown-background: 0 0% 100%;
+    --dropdown-foreground: 0 0% 10%; /* Darker for white theme */
+    --dropdown-border: 0 0% 80%; /* Lighter border */
+    --dropdown-input-background: 0 0% 98%;
+    --dropdown-input-foreground: 0 0% 10%;
+    --dropdown-input-border: 0 0% 85%;
+  }
+
+  .theme-basic-white body, .theme-basic-white {
+    font-family: var(--font-merriweather) !important;
+  }
+
+  .theme-basic-white .font-headline,
+  .theme-basic-white .resume-header-title,
+  .theme-basic-white .resume-section-title {
+    font-family: var(--font-playfair-display) !important;
+    font-weight: 400 !important; /* Regular weight for newspaper headlines */
+  }
+   .theme-basic-white .app-header-title-text {
+    font-family: var(--font-playfair-display) !important;
+  }
+  .theme-basic-white .resume-header-title {
+    color: hsl(var(--foreground)); /* Ensures name is black on white bg */
+  }
+  .theme-basic-white * {
+    color: hsl(var(--foreground));
+  }
+  .theme-basic-white .text-primary { /* Ensures company names etc are black */
+    color: hsl(var(--foreground)) !important;
+  }
+  .theme-basic-white .bg-card .hover\:text-primary:hover { /* Ensures org/institution names are black */
+    color: hsl(var(--foreground)) !important;
+  }
+  .theme-basic-white .bg-accent\/20.text-accent-foreground { /* Target skill badges specifically */
+    color: hsl(var(--foreground)) !important; /* Black text */
+    background-color: hsl(var(--background)) !important; /* White background */
+    border: 1px solid hsl(var(--foreground)) !important; /* Solid black border */
+    font-weight: bold; /* Make text bold */
+  }
+  .theme-basic-white .prose, .theme-basic-white .prose * { /* AI Search results black */
+    color: hsl(var(--foreground)) !important;
+  }
+  .theme-basic-white input[type="text"].border-input,
+  .theme-basic-white input[type="email"].border-input,
+  .theme-basic-white textarea.border-input {
+    border-color: hsl(var(--foreground)) !important;
+  }
+
+  /* Custom Switch styles for Newspaper theme (theme-basic-white) */
+  html.theme-basic-white .peer.inline-flex[role="switch"] {
+    border-color: hsl(var(--foreground)); /* Black border for the switch track (overrides border-transparent) */
+  }
+
+  html.theme-basic-white .peer.inline-flex[role="switch"][data-state="unchecked"] {
+    background-color: hsl(var(--background)); /* White background for unchecked track */
+  }
+
+  html.theme-basic-white .peer.inline-flex[role="switch"][data-state="checked"] {
+    background-color: hsl(var(--foreground)); /* Black background for checked track */
+  }
+
+  /* Thumb styles for Newspaper theme */
+  html.theme-basic-white .peer.inline-flex[role="switch"] > span { /* Targets the thumb span */
+    background-color: hsl(var(--foreground)); /* Black thumb on white track (unchecked) */
+  }
+
+  html.theme-basic-white .peer.inline-flex[role="switch"][data-state="checked"] > span { /* Thumb when switch is checked */
+    background-color: hsl(var(--background)); /* White thumb on black track (checked) */
+  }
+
+ .theme-basic-light-blue {
+    --primary: 220 79% 86%;
+    --primary-foreground: 220 25% 20%;
+    --background: 220 50% 97%;
+    --foreground: 220 25% 25%;
+    --secondary: 220 70% 90%;
+    --secondary-foreground: 220 25% 20%;
+    --accent: 40 100% 70%;
+    --accent-foreground: 40 30% 20%;
+    --border: 220 60% 92%;
+    --input: 220 60% 95%;
+    --ring: 220 79% 86%;
+    --card: 0 0% 100%;
+    --card-foreground: 220 25% 25%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 25% 25%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --muted: 220 50% 94%;
+    --muted-foreground: 220 25% 45%;
+    --chart-1: 220 79% 86%;
+    --chart-2: 40 100% 70%;
+    --chart-3: 220 70% 90%;
+    --chart-4: 210 80% 75%;
+    --chart-5: 50 90% 70%;
+    /* Dropdown specific variables */
+    --dropdown-background: 0 0% 100%;
+    --dropdown-foreground: 215 25% 20%;
+    --dropdown-border: 220 13% 88%;
+    --dropdown-input-background: 0 0% 96%;
+    --dropdown-input-foreground: 215 25% 20%;
+    --dropdown-input-border: 220 13% 91%;
+  }
+
+  .theme-basic-light-blue.dark {
+    --primary: 220 70% 55%;
+    --primary-foreground: 220 20% 95%;
+    --background: 220 20% 10%;
+    --foreground: 220 30% 90%;
+    --secondary: 220 30% 20%;
+    --secondary-foreground: 220 30% 85%;
+    --accent: 40 90% 60%;
+    --accent-foreground: 40 30% 10%;
+    --border: 220 30% 25%;
+    --input: 220 30% 18%;
+    --ring: 220 70% 55%;
+    --card: 220 20% 12%;
+    --card-foreground: 220 30% 90%;
+    --popover: 220 20% 12%;
+    --popover-foreground: 220 30% 90%;
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 210 40% 98%;
+    --muted: 220 25% 15%;
+    --muted-foreground: 220 30% 70%;
+    --chart-1: 220 70% 55%;
+    --chart-2: 40 90% 60%;
+    --chart-3: 220 30% 20%;
+    --chart-4: 210 70% 45%;
+    --chart-5: 50 80% 50%;
+    /* Dropdown specific variables */
+    --dropdown-background: 222 47% 11%;
+    --dropdown-foreground: 210 40% 98%;
+    --dropdown-border: 217 33% 22%;
+    --dropdown-input-background: 222 47% 15%;
+    --dropdown-input-foreground: 210 40% 98%;
+    --dropdown-input-border: 217 33% 25%;
+  }
+
+  .theme-basic-pink {
+    --primary: 350 100% 86%;
+    --primary-foreground: 350 30% 25%;
+    --background: 350 60% 97%;
+    --foreground: 350 25% 30%;
+    --secondary: 350 80% 90%;
+    --secondary-foreground: 350 30% 25%;
+    --accent: 180 60% 70%;
+    --accent-foreground: 180 30% 20%;
+    --border: 350 70% 92%;
+    --input: 350 70% 95%;
+    --ring: 350 100% 86%;
+    --card: 0 0% 100%;
+    --card-foreground: 350 25% 30%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 350 25% 30%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --muted: 350 60% 94%;
+    --muted-foreground: 350 25% 45%;
+    --chart-1: 350 100% 86%;
+    --chart-2: 180 60% 70%;
+    --chart-3: 350 80% 90%;
+    --chart-4: 340 90% 80%;
+    --chart-5: 190 50% 75%;
+    /* Dropdown specific variables */
+    --dropdown-background: 0 0% 100%;
+    --dropdown-foreground: 215 25% 20%;
+    --dropdown-border: 220 13% 88%;
+    --dropdown-input-background: 0 0% 96%;
+    --dropdown-input-foreground: 215 25% 20%;
+    --dropdown-input-border: 220 13% 91%;
+  }
+
+  .theme-basic-pink.dark {
+    --primary: 350 80% 65%;
+    --primary-foreground: 350 20% 95%;
+    --background: 350 20% 10%;
+    --foreground: 350 30% 90%;
+    --secondary: 350 30% 20%;
+    --secondary-foreground: 350 30% 85%;
+    --accent: 180 70% 55%;
+    --accent-foreground: 180 30% 10%;
+    --border: 350 30% 25%;
+    --input: 350 30% 18%;
+    --ring: 350 80% 65%;
+    --card: 350 20% 12%;
+    --card-foreground: 350 30% 90%;
+    --popover: 350 20% 12%;
+    --popover-foreground: 350 30% 90%;
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 210 40% 98%;
+    --muted: 350 25% 15%;
+    --muted-foreground: 350 30% 70%;
+    --chart-1: 350 80% 65%;
+    --chart-2: 180 70% 55%;
+    --chart-3: 350 30% 20%;
+    --chart-4: 340 70% 55%;
+    --chart-5: 190 60% 45%;
+    /* Dropdown specific variables */
+    --dropdown-background: 222 47% 11%;
+    --dropdown-foreground: 210 40% 98%;
+    --dropdown-border: 217 33% 22%;
+    --dropdown-input-background: 222 47% 15%;
+    --dropdown-input-foreground: 210 40% 98%;
+    --dropdown-input-border: 217 33% 25%;
+  }
+
+  .theme-basic-green {
+    --primary: 120 73% 75%;
+    --primary-foreground: 120 30% 20%;
+    --background: 120 40% 97%;
+    --foreground: 120 25% 25%;
+    --secondary: 120 60% 85%;
+    --secondary-foreground: 120 30% 20%;
+    --accent: 30 100% 70%;
+    --accent-foreground: 30 30% 20%;
+    --border: 120 50% 90%;
+    --input: 120 50% 94%;
+    --ring: 120 73% 75%;
+    --card: 0 0% 100%;
+    --card-foreground: 120 25% 25%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 120 25% 25%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --muted: 120 40% 94%;
+    --muted-foreground: 120 25% 45%;
+    --chart-1: 120 73% 75%;
+    --chart-2: 30 100% 70%;
+    --chart-3: 120 60% 85%;
+    --chart-4: 110 60% 70%;
+    --chart-5: 40 90% 75%;
+    /* Dropdown specific variables */
+    --dropdown-background: 0 0% 100%;
+    --dropdown-foreground: 215 25% 20%;
+    --dropdown-border: 220 13% 88%;
+    --dropdown-input-background: 0 0% 96%;
+    --dropdown-input-foreground: 215 25% 20%;
+    --dropdown-input-border: 220 13% 91%;
+  }
+
+  .theme-basic-green.dark {
+    --primary: 120 60% 50%;
+    --primary-foreground: 120 20% 95%;
+    --background: 120 20% 10%;
+    --foreground: 120 30% 90%;
+    --secondary: 120 30% 20%;
+    --secondary-foreground: 120 30% 85%;
+    --accent: 30 90% 60%;
+    --accent-foreground: 30 30% 10%;
+    --border: 120 30% 25%;
+    --input: 120 30% 18%;
+    --ring: 120 60% 50%;
+    --card: 120 20% 12%;
+    --card-foreground: 120 30% 90%;
+    --popover: 120 20% 12%;
+    --popover-foreground: 120 30% 90%;
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 210 40% 98%;
+    --muted: 120 25% 15%;
+    --muted-foreground: 120 30% 70%;
+    --chart-1: 120 60% 50%;
+    --chart-2: 30 90% 60%;
+    --chart-3: 120 30% 20%;
+    --chart-4: 110 50% 40%;
+    --chart-5: 40 80% 50%;
+    /* Dropdown specific variables */
+    --dropdown-background: 222 47% 11%;
+    --dropdown-foreground: 210 40% 98%;
+    --dropdown-border: 217 33% 22%;
+    --dropdown-input-background: 222 47% 15%;
+    --dropdown-input-foreground: 210 40% 98%;
+    --dropdown-input-border: 217 33% 25%;
+  }
+
+
+  .theme-engineering {
+    --primary: 350 80% 42%; 
+    --primary-foreground: 0 0% 100%; 
+    --secondary: 350 80% 55%; 
+    --secondary-foreground: 0 0% 100%; 
+    --accent: 210 10% 60%; 
+    --accent-foreground: 210 10% 20%; 
+    --border: 350 50% 70%; 
+    --input: 350 50% 85%; 
+    --ring: 350 80% 42%; 
+    --popover: 0 0% 100%;
+    --popover-foreground: 210 10% 20%;
+    --chart-1: 350 80% 42%; 
+    --chart-2: 210 10% 60%; 
+    --chart-3: 350 70% 30%; 
+    /* Dropdown specific variables */
+    --dropdown-background: 0 0% 100%;
+    --dropdown-foreground: 215 25% 20%;
+    --dropdown-border: 220 13% 88%;
+    --dropdown-input-background: 0 0% 96%;
+    --dropdown-input-foreground: 215 25% 20%;
+    --dropdown-input-border: 220 13% 91%;
+  }
+
+  .theme-engineering.dark {
+    --primary: 350 80% 55%; 
+    --primary-foreground: 0 0% 95%; 
+    --secondary: 350 70% 30%; 
+    --secondary-foreground: 0 0% 90%; 
+    --accent: 210 10% 50%; 
+    --accent-foreground: 210 10% 90%; 
+    --border: 350 60% 35%; 
+    --input: 350 60% 25%; 
+    --ring: 350 80% 55%; 
+    --popover: 222 47% 11%;
+    --popover-foreground: 210 10% 90%;
+    --chart-1: 350 80% 55%; 
+    --chart-2: 210 10% 50%; 
+    --chart-3: 350 70% 25%; 
+    /* Dropdown specific variables */
+    --dropdown-background: 222 47% 11%;
+    --dropdown-foreground: 210 40% 98%;
+    --dropdown-border: 217 33% 22%;
+    --dropdown-input-background: 222 47% 15%;
+    --dropdown-input-foreground: 210 40% 98%;
+    --dropdown-input-border: 217 33% 25%;
+  }
+
+  .theme-world {
+    --font-merriweather: 'Merriweather', serif; 
+    --font-playfair-display: 'Playfair Display', serif;
+    --world-sky-start: 200 80% 70%; 
+    --world-sky-end: 220 70% 80%;   
+    --world-ground: 40 30% 70%;  
+
+    --background: 200 60% 95%; 
+    --foreground: 210 30% 25%; 
+    --popover: 0 0% 100%;
+    --popover-foreground: 210 30% 25%;
+
+    --primary: 120 55% 40%; 
+    --primary-foreground: 120 25% 95%; 
+
+    --secondary: 45 60% 75%; 
+    --secondary-foreground: 45 40% 30%; 
+
+    --accent: 25 80% 60%; 
+    --accent-foreground: 25 30% 15%; 
+
+    --muted: 200 40% 90%; 
+    --muted-foreground: 210 30% 50%; 
+    
+    --border: 100 30% 75%; 
+    --input: 200 50% 92%;
+    --ring: 120 55% 40%; 
+
+    --chart-1: 120 55% 40%; 
+    --chart-2: 25 80% 60%; 
+    --chart-3: 45 60% 75%; 
+    /* Dropdown specific variables */
+    --dropdown-background: 0 0% 100%;
+    --dropdown-foreground: 215 25% 20%;
+    --dropdown-border: 220 13% 88%;
+    --dropdown-input-background: 0 0% 96%;
+    --dropdown-input-foreground: 215 25% 20%;
+    --dropdown-input-border: 220 13% 91%;
+  }
+
+  .theme-world.dark {
+    --background: 220 30% 10%; 
+    --foreground: 200 40% 85%; 
+    --popover: 222 47% 11%;
+    --popover-foreground: 200 40% 85%;
+
+    --primary: 130 50% 55%; 
+    --primary-foreground: 130 20% 15%; 
+
+    --secondary: 40 35% 30%; 
+    --secondary-foreground: 40 25% 75%; 
+
+    --accent: 30 70% 55%; 
+    --accent-foreground: 30 20% 90%; 
+    
+    --muted: 220 25% 20%; 
+    --muted-foreground: 200 30% 65%; 
+
+    --border: 130 30% 35%; 
+    --input: 220 25% 15%;
+    --ring: 130 50% 55%; 
+
+    --chart-1: 130 50% 55%;
+    --chart-2: 30 70% 55%;
+    --chart-3: 40 35% 30%;
+    /* Dropdown specific variables */
+    --dropdown-background: 222 47% 11%;
+    --dropdown-foreground: 210 40% 98%;
+    --dropdown-border: 217 33% 22%;
+    --dropdown-input-background: 222 47% 15%;
+    --dropdown-input-foreground: 210 40% 98%;
+    --dropdown-input-border: 217 33% 25%;
+  }
+
+  .theme-maths {
+    --background: 210 60% 98%; 
+    --foreground: 220 30% 20%; 
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 30% 20%;
+
+    --primary: 220 70% 50%; 
+    --primary-foreground: 0 0% 100%; 
+    --secondary: 220 60% 70%; 
+    --secondary-foreground: 220 30% 20%;
+    --accent: 60 100% 50%; 
+    --accent-foreground: 60 100% 15%; 
+
+    --muted: 210 50% 90%;
+    --muted-foreground: 220 25% 45%;
+    --border: 220 40% 80%;
+    --input: 220 40% 90%;
+    --ring: 220 70% 50%;
+
+    --chart-1: 220 70% 50%;
+    --chart-2: 60 100% 50%;
+    --chart-3: 220 50% 60%;
+    /* Dropdown specific variables */
+    --dropdown-background: 0 0% 100%;
+    --dropdown-foreground: 215 25% 20%;
+    --dropdown-border: 220 13% 88%;
+    --dropdown-input-background: 0 0% 96%;
+    --dropdown-input-foreground: 215 25% 20%;
+    --dropdown-input-border: 220 13% 91%;
+  }
+
+  .theme-maths.dark {
+    --background: 220 20% 10%; 
+    --foreground: 210 30% 90%; 
+    --popover: 222 47% 11%;
+    --popover-foreground: 210 30% 90%;
+    
+    --primary: 220 60% 55%; 
+    --primary-foreground: 220 20% 5%;
+    --secondary: 220 50% 30%; 
+    --secondary-foreground: 210 30% 85%;
+    --accent: 60 100% 60%; 
+    --accent-foreground: 60 100% 10%;
+
+    --muted: 220 20% 20%;
+    --muted-foreground: 210 30% 70%;
+    --border: 220 30% 25%;
+    --input: 220 30% 18%;
+    --ring: 220 60% 55%;
+
+    --chart-1: 220 60% 55%;
+    --chart-2: 60 100% 60%;
+    --chart-3: 220 50% 30%;
+    /* Dropdown specific variables */
+    --dropdown-background: 222 47% 11%;
+    --dropdown-foreground: 210 40% 98%;
+    --dropdown-border: 217 33% 22%;
+    --dropdown-input-background: 222 47% 15%;
+    --dropdown-input-foreground: 210 40% 98%;
+    --dropdown-input-border: 217 33% 25%;
+  }
+
+  html.theme-maths body {
+    background-image:
+      linear-gradient(hsl(var(--border) / 0.2) 1px, transparent 1px), 
+      linear-gradient(to right, hsl(var(--border) / 0.2) 1px, transparent 1px); 
+    background-size: 0.5cm 0.5cm;
+  }
+
+  .theme-creative {
+    --background: 270 50% 97%; 
+    --foreground: 270 40% 25%; 
+    --popover: 0 0% 100%;
+    --popover-foreground: 270 40% 25%;
+
+    --primary: 310 80% 60%; 
+    --primary-foreground: 0 0% 100%;
+    --secondary: 180 70% 55%; 
+    --secondary-foreground: 180 70% 10%;
+    --accent: 45 100% 55%; 
+    --accent-foreground: 45 100% 15%;
+
+    --muted: 270 40% 90%;
+    --muted-foreground: 270 30% 50%;
+    --border: 290 50% 80%; 
+    --input: 290 50% 92%;
+    --ring: 310 80% 60%;
+
+    --chart-1: 310 80% 60%;
+    --chart-2: 180 70% 55%;
+    --chart-3: 45 100% 55%;
+    /* Dropdown specific variables */
+    --dropdown-background: 0 0% 100%;
+    --dropdown-foreground: 215 25% 20%;
+    --dropdown-border: 220 13% 88%;
+    --dropdown-input-background: 0 0% 96%;
+    --dropdown-input-foreground: 215 25% 20%;
+    --dropdown-input-border: 220 13% 91%;
+  }
+
+  .theme-creative.dark {
+    --background: 270 30% 12%; 
+    --foreground: 270 40% 90%; 
+    --popover: 222 47% 11%;
+    --popover-foreground: 270 40% 90%;
+
+    --primary: 310 70% 65%; 
+    --primary-foreground: 310 70% 10%;
+    --secondary: 180 60% 40%; 
+    --secondary-foreground: 180 60% 85%;
+    --accent: 45 100% 65%; 
+    --accent-foreground: 45 100% 10%;
+
+    --muted: 270 30% 22%;
+    --muted-foreground: 270 40% 70%;
+    --border: 290 40% 30%;
+    --input: 290 40% 20%;
+    --ring: 310 70% 65%;
+    
+    --chart-1: 310 70% 65%;
+    --chart-2: 180 60% 40%;
+    --chart-3: 45 100% 65%;
+    /* Dropdown specific variables */
+    --dropdown-background: 222 47% 11%;
+    --dropdown-foreground: 210 40% 98%;
+    --dropdown-border: 217 33% 22%;
+    --dropdown-input-background: 222 47% 15%;
+    --dropdown-input-foreground: 210 40% 98%;
+    --dropdown-input-border: 217 33% 25%;
+  }
+
+  .theme-independent {
+    --background: 210 20% 98%; 
+    --foreground: 210 15% 25%; 
+    --popover: 0 0% 100%;
+    --popover-foreground: 210 15% 25%;
+    --primary: 200 70% 50%;    
+    --primary-foreground: 0 0% 100%; 
+    --secondary: 200 70% 70%;  
+    --secondary-foreground: 200 70% 20%; 
+    --accent: 170 60% 45%;     
+    --accent-foreground: 0 0% 100%; 
+    --border: 200 50% 80%;
+    --input: 200 50% 90%;
+    --ring: 170 60% 45%;
+    --chart-1: 200 70% 50%;
+    --chart-2: 170 60% 45%;
+    --chart-3: 200 60% 60%;
+    /* Dropdown specific variables */
+    --dropdown-background: 0 0% 100%;
+    --dropdown-foreground: 215 25% 20%;
+    --dropdown-border: 220 13% 88%;
+    --dropdown-input-background: 0 0% 96%;
+    --dropdown-input-foreground: 215 25% 20%;
+    --dropdown-input-border: 220 13% 91%;
+  }
+
+  .theme-independent.dark {
+    --background: 210 15% 10%; 
+    --foreground: 210 20% 88%; 
+    --popover: 222 47% 11%;
+    --popover-foreground: 210 20% 88%;
+    --primary: 200 70% 60%;
+    --primary-foreground: 210 15% 5%;
+    --secondary: 200 60% 35%;
+    --secondary-foreground: 210 20% 80%;
+    --accent: 170 60% 55%;
+    --accent-foreground: 170 60% 10%;
+    --border: 200 30% 25%;
+    --input: 200 30% 18%;
+    --ring: 170 60% 55%;
+    --chart-1: 200 70% 60%;
+    --chart-2: 170 60% 55%;
+    --chart-3: 200 60% 35%;
+    /* Dropdown specific variables */
+    --dropdown-background: 222 47% 11%;
+    --dropdown-foreground: 210 40% 98%;
+    --dropdown-border: 217 33% 22%;
+    --dropdown-input-background: 222 47% 15%;
+    --dropdown-input-foreground: 210 40% 98%;
+    --dropdown-input-border: 217 33% 25%;
+  }
+
+  .theme-workaholic {
+    --background: 220 10% 95%; 
+    --foreground: 220 10% 20%; 
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 10% 20%;
+    --primary: 220 10% 25%;    
+    --primary-foreground: 220 10% 85%; 
+    --secondary: 220 8% 45%;   
+    --secondary-foreground: 220 10% 90%; 
+    --accent: 25 90% 55%;      
+    --accent-foreground: 0 0% 100%;   
+    --border: 220 10% 70%;
+    --input: 220 10% 88%;
+    --ring: 25 90% 55%;
+    --chart-1: 220 10% 35%; 
+    --chart-2: 25 90% 55%;
+    --chart-3: 220 8% 55%;  
+    /* Dropdown specific variables */
+    --dropdown-background: 0 0% 100%;
+    --dropdown-foreground: 215 25% 20%;
+    --dropdown-border: 220 13% 88%;
+    --dropdown-input-background: 0 0% 96%;
+    --dropdown-input-foreground: 215 25% 20%;
+    --dropdown-input-border: 220 13% 91%;
+  }
+  
+  .theme-workaholic.dark {
+    --background: 220 10% 10%; 
+    --foreground: 220 10% 80%; 
+    --popover: 222 47% 11%;
+    --popover-foreground: 220 10% 80%;
+    --primary: 220 10% 45%;    
+    --primary-foreground: 220 10% 95%; 
+    --secondary: 220 8% 20%;   
+    --secondary-foreground: 220 10% 75%;
+    --accent: 25 90% 65%;      
+    --accent-foreground: 25 90% 10%;
+    --border: 220 10% 20%;
+    --input: 220 10% 15%;
+    --ring: 25 90% 65%;
+    --chart-1: 220 10% 50%;
+    --chart-2: 25 90% 65%;
+    --chart-3: 220 8% 30%;
+    /* Dropdown specific variables */
+    --dropdown-background: 222 47% 11%;
+    --dropdown-foreground: 210 40% 98%;
+    --dropdown-border: 217 33% 22%;
+    --dropdown-input-background: 222 47% 15%;
+    --dropdown-input-foreground: 210 40% 98%;
+    --dropdown-input-border: 217 33% 25%;
+  }
+
+  .theme-night {
+    --background: 230 20% 8%;  
+    --foreground: 230 15% 85%; 
+    --primary: 240 40% 35%;    
+    --primary-foreground: 230 30% 90%; 
+    --secondary: 260 30% 22%;  
+    --secondary-foreground: 260 25% 80%; 
+    --accent: 50 80% 60%;      
+    --accent-foreground: 50 80% 10%; 
+    --muted: 230 20% 15%; 
+    --muted-foreground: 230 15% 70%; 
+    --card: 230 20% 12%; 
+    --card-foreground: 230 15% 85%; 
+    --popover: 230 20% 10%; 
+    --popover-foreground: 230 15% 85%; 
+    --border: 240 20% 25%; 
+    --input: 240 20% 18%; 
+    --ring: 50 80% 60%; 
+
+    --chart-1: 240 40% 45%;
+    --chart-2: 50 80% 65%;
+    --chart-3: 260 30% 35%;
+    /* Dropdown specific variables (already dark by default) */
+    --dropdown-background: 222 47% 11%;
+    --dropdown-foreground: 210 40% 98%;
+    --dropdown-border: 217 33% 22%;
+    --dropdown-input-background: 222 47% 15%;
+    --dropdown-input-foreground: 210 40% 98%;
+    --dropdown-input-border: 217 33% 25%;
+  }
+
+  
+  .theme-night.dark { /* Night theme is already dark, these are effectively the same */
+    --background: 230 20% 8%;
+    --foreground: 230 15% 85%;
+    --primary: 240 40% 35%;
+    --primary-foreground: 230 30% 90%;
+    --secondary: 260 30% 22%;
+    --secondary-foreground: 260 25% 80%;
+    --accent: 50 80% 60%;
+    --accent-foreground: 50 80% 10%;
+    --muted: 230 20% 15%;
+    --muted-foreground: 230 15% 70%;
+    --card: 230 20% 12%;
+    --card-foreground: 230 15% 85%;
+    --popover: 230 20% 10%;
+    --popover-foreground: 230 15% 85%;
+    --border: 240 20% 25%;
+    --input: 240 20% 18%;
+    --ring: 50 80% 60%;
+    
+    --chart-1: 240 40% 45%;
+    --chart-2: 50 80% 65%;
+    --chart-3: 260 30% 35%;
+    /* Dropdown specific variables */
+    --dropdown-background: 222 47% 11%;
+    --dropdown-foreground: 210 40% 98%;
+    --dropdown-border: 217 33% 22%;
+    --dropdown-input-background: 222 47% 15%;
+    --dropdown-input-foreground: 210 40% 98%;
+    --dropdown-input-border: 217 33% 25%;
+  }
+
+
+  .theme-hungry {
+    --background: 40 50% 95%;  
+    --foreground: 30 40% 25%;  
+    --popover: 0 0% 100%;
+    --popover-foreground: 30 40% 25%;
+    --primary: 30 80% 55%;     
+    --primary-foreground: 0 0% 100%; 
+    --secondary: 40 80% 65%;   
+    --secondary-foreground: 40 80% 20%; 
+    --accent: 120 30% 40%;     
+    --accent-foreground: 0 0% 100%; 
+    --border: 35 50% 80%;
+    --input: 35 50% 90%;
+    --ring: 30 80% 55%;
+    --chart-1: 30 80% 55%;
+    --chart-2: 120 30% 40%;
+    --chart-3: 40 70% 60%;
+    /* Dropdown specific variables */
+    --dropdown-background: 0 0% 100%;
+    --dropdown-foreground: 215 25% 20%;
+    --dropdown-border: 220 13% 88%;
+    --dropdown-input-background: 0 0% 96%;
+    --dropdown-input-foreground: 215 25% 20%;
+    --dropdown-input-border: 220 13% 91%;
+  }
+
+  .theme-hungry.dark {
+    --background: 30 30% 12%;  
+    --foreground: 40 40% 85%;  
+    --popover: 222 47% 11%;
+    --popover-foreground: 40 40% 85%;
+    --primary: 30 70% 60%;     
+    --primary-foreground: 30 70% 10%;
+    --secondary: 40 70% 40%;   
+    --secondary-foreground: 40 70% 80%;
+    --accent: 120 30% 50%;     
+    --accent-foreground: 120 30% 10%;
+    --border: 35 30% 25%;
+    --input: 35 30% 18%;
+    --ring: 30 70% 60%;
+    --chart-1: 30 70% 60%;
+    --chart-2: 120 30% 50%;
+    --chart-3: 40 70% 40%;
+    /* Dropdown specific variables */
+    --dropdown-background: 222 47% 11%;
+    --dropdown-foreground: 210 40% 98%;
+    --dropdown-border: 217 33% 22%;
+    --dropdown-input-background: 222 47% 15%;
+    --dropdown-input-foreground: 210 40% 98%;
+    --dropdown-input-border: 217 33% 25%;
+  }
+
+  .theme-motivated {
+    --background: 0 0% 98%;    
+    --foreground: 210 20% 20%; 
+    --popover: 0 0% 100%;
+    --popover-foreground: 210 20% 20%;
+    --primary: 210 90% 60%;    
+    --primary-foreground: 0 0% 100%; 
+    --secondary: 210 90% 75%;  
+    --secondary-foreground: 210 90% 25%;
+    --accent: 140 60% 50%;     
+    --accent-foreground: 0 0% 100%; 
+    --border: 210 50% 85%;
+    --input: 210 50% 92%;
+    --ring: 140 60% 50%;
+    --chart-1: 210 90% 60%;
+    --chart-2: 140 60% 50%;
+    --chart-3: 210 80% 70%;
+    /* Dropdown specific variables */
+    --dropdown-background: 0 0% 100%;
+    --dropdown-foreground: 215 25% 20%;
+    --dropdown-border: 220 13% 88%;
+    --dropdown-input-background: 0 0% 96%;
+    --dropdown-input-foreground: 215 25% 20%;
+    --dropdown-input-border: 220 13% 91%;
+  }
+
+  .theme-motivated.dark {
+    --background: 210 30% 10%; 
+    --foreground: 0 0% 90%;    
+    --popover: 222 47% 11%;
+    --popover-foreground: 0 0% 90%;
+    --primary: 210 80% 65%;    
+    --primary-foreground: 210 80% 10%;
+    --secondary: 210 70% 35%;  
+    --secondary-foreground: 0 0% 85%;
+    --accent: 140 60% 55%;     
+    --accent-foreground: 140 60% 10%;
+    --border: 210 40% 25%;
+    --input: 210 40% 18%;
+    --ring: 140 60% 55%;
+    --chart-1: 210 80% 65%;
+    --chart-2: 140 60% 55%;
+    --chart-3: 210 70% 35%;
+    /* Dropdown specific variables */
+    --dropdown-background: 222 47% 11%;
+    --dropdown-foreground: 210 40% 98%;
+    --dropdown-border: 217 33% 22%;
+    --dropdown-input-background: 222 47% 15%;
+    --dropdown-input-foreground: 210 40% 98%;
+    --dropdown-input-border: 217 33% 25%;
+  }
+
+  .theme-minimal {
+    --background: 0 0% 100%;   
+    --foreground: 0 0% 10%;    
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 10%;
+    --primary: 0 0% 20%;       
+    --primary-foreground: 0 0% 95%; 
+    --secondary: 0 0% 40%;     
+    --secondary-foreground: 0 0% 90%;
+    --accent: 0 0% 60%;        
+    --accent-foreground: 0 0% 5%;
+    --border: 0 0% 85%;
+    --input: 0 0% 95%;
+    --ring: 0 0% 50%;
+    --chart-1: 0 0% 30%;
+    --chart-2: 0 0% 50%;
+    --chart-3: 0 0% 70%;
+    /* Dropdown specific variables */
+    --dropdown-background: 0 0% 100%;
+    --dropdown-foreground: 215 25% 20%; /* Use standard dark for better contrast if theme foreground is too light for popover */
+    --dropdown-border: 220 13% 88%;
+    --dropdown-input-background: 0 0% 96%;
+    --dropdown-input-foreground: 215 25% 20%;
+    --dropdown-input-border: 220 13% 91%;
+  }
+
+  .theme-minimal.dark {
+    --background: 0 0% 5%;     
+    --foreground: 0 0% 90%;    
+    --popover: 222 47% 11%; /* Use standard dark popover base */
+    --popover-foreground: 0 0% 90%;
+    --primary: 0 0% 80%;       
+    --primary-foreground: 0 0% 10%; 
+    --secondary: 0 0% 60%;     
+    --secondary-foreground: 0 0% 15%;
+    --accent: 0 0% 35%;        
+    --accent-foreground: 0 0% 95%;
+    --border: 0 0% 20%;
+    --input: 0 0% 10%;
+    --ring: 0 0% 50%;
+    --chart-1: 0 0% 70%;
+    --chart-2: 0 0% 50%;
+    --chart-3: 0 0% 30%;
+    /* Dropdown specific variables */
+    --dropdown-background: 222 47% 11%;
+    --dropdown-foreground: 210 40% 98%;
+    --dropdown-border: 217 33% 22%;
+    --dropdown-input-background: 222 47% 15%;
+    --dropdown-input-foreground: 210 40% 98%;
+    --dropdown-input-border: 217 33% 25%;
+  }
+
+  .theme-minimal-deep {
+    --background: 250 30% 97%;
+    --foreground: 250 25% 20%;
+    --card: 250 30% 100%;
+    --card-foreground: 250 25% 20%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 250 25% 20%;
+    --primary: 250 50% 45%;
+    --primary-foreground: 250 30% 95%;
+    --secondary: 250 40% 70%;
+    --secondary-foreground: 250 25% 25%;
+    --muted: 250 30% 90%;
+    --muted-foreground: 250 20% 50%;
+    --accent: 265 60% 60%;
+    --accent-foreground: 265 20% 15%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 250 30% 85%;
+    --input: 250 30% 92%;
+    --ring: 250 50% 45%;
+    --chart-1: 250 50% 45%;
+    --chart-2: 265 60% 60%;
+    --chart-3: 250 40% 70%;
+    /* Dropdown specific variables */
+    --dropdown-background: 0 0% 100%;
+    --dropdown-foreground: 215 25% 20%;
+    --dropdown-border: 220 13% 88%;
+    --dropdown-input-background: 0 0% 96%;
+    --dropdown-input-foreground: 215 25% 20%;
+    --dropdown-input-border: 220 13% 91%;
+  }
+
+  .theme-minimal-deep.dark {
+    --background: 250 20% 10%;
+    --foreground: 250 25% 88%;
+    --card: 250 20% 10%;
+    --card-foreground: 250 25% 88%;
+    --popover: 222 47% 11%;
+    --popover-foreground: 250 25% 88%;
+    --primary: 250 50% 55%;
+    --primary-foreground: 250 20% 15%;
+    --secondary: 250 30% 25%;
+    --secondary-foreground: 250 25% 80%;
+    --muted: 250 20% 20%;
+    --muted-foreground: 250 20% 60%;
+    --accent: 265 70% 70%;
+    --accent-foreground: 265 30% 10%;
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 250 20% 22%;
+    --input: 250 20% 18%;
+    --ring: 250 50% 55%;
+    --chart-1: 250 50% 55%;
+    --chart-2: 265 70% 70%;
+    --chart-3: 250 30% 25%;
+    /* Dropdown specific variables */
+    --dropdown-background: 222 47% 11%;
+    --dropdown-foreground: 210 40% 98%;
+    --dropdown-border: 217 33% 22%;
+    --dropdown-input-background: 222 47% 15%;
+    --dropdown-input-foreground: 210 40% 98%;
+    --dropdown-input-border: 217 33% 25%;
+  }
+
+  .theme-jira {
+    --background: 210 25% 97%; 
+    --foreground: 210 20% 30%; 
+    --popover: 0 0% 100%;
+    --popover-foreground: 210 20% 30%;
+    --primary: 205 80% 50%;    
+    --primary-foreground: 0 0% 100%; 
+    --secondary: 205 70% 70%;  
+    --secondary-foreground: 205 80% 20%;
+    --accent: 50 90% 55%;      
+    --accent-foreground: 50 90% 15%;
+    --border: 205 50% 80%;
+    --input: 205 50% 90%;
+    --ring: 205 80% 50%;
+    --chart-1: 205 80% 50%;
+    --chart-2: 50 90% 55%;
+    --chart-3: 205 60% 60%;
+    /* Dropdown specific variables */
+    --dropdown-background: 0 0% 100%;
+    --dropdown-foreground: 215 25% 20%;
+    --dropdown-border: 220 13% 88%;
+    --dropdown-input-background: 0 0% 96%;
+    --dropdown-input-foreground: 215 25% 20%;
+    --dropdown-input-border: 220 13% 91%;
+  }
+
+  .theme-jira.dark {
+    --background: 210 20% 12%; 
+    --foreground: 210 25% 88%; 
+    --popover: 222 47% 11%;
+    --popover-foreground: 210 25% 88%;
+    --primary: 205 75% 55%;    
+    --primary-foreground: 205 75% 10%;
+    --secondary: 205 60% 30%;  
+    --secondary-foreground: 210 25% 80%;
+    --accent: 50 90% 60%;      
+    --accent-foreground: 50 90% 10%;
+    --border: 205 40% 25%;
+    --input: 205 40% 18%;
+    --ring: 205 75% 55%;
+    --chart-1: 205 75% 55%;
+    --chart-2: 50 90% 60%;
+    --chart-3: 205 60% 30%;
+    /* Dropdown specific variables */
+    --dropdown-background: 222 47% 11%;
+    --dropdown-foreground: 210 40% 98%;
+    --dropdown-border: 217 33% 22%;
+    --dropdown-input-background: 222 47% 15%;
+    --dropdown-input-foreground: 210 40% 98%;
+    --dropdown-input-border: 217 33% 25%;
+  }
+
+  .theme-coffee {
+    --background: 30 30% 95%; /* Creamy off-white */
+    --foreground: 30 25% 20%; /* Dark brown */
+    --card: 30 35% 90%; /* Light cream for cards */
+    --card-foreground: 30 25% 20%;
+    --popover: 0 0% 100%; /* Standard white for popover */
+    --popover-foreground: 30 25% 20%; /* Dark brown text for popover */
+    --primary: 30 60% 35%; /* Medium-dark brown */
+    --primary-foreground: 30 20% 95%; /* Off-white */
+    --secondary: 30 40% 65%; /* Lighter coffee brown */
+    --secondary-foreground: 30 25% 15%; /* Darker brown for text on secondary */
+    --muted: 30 30% 85%; /* Very light beige */
+    --muted-foreground: 30 25% 45%; /* Muted brown text */
+    --accent: 25 80% 55%; /* Warm orange/caramel */
+    --accent-foreground: 0 0% 100%; /* White text on accent */
+    --destructive: 0 70% 50%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 30 30% 75%; /* Soft brown border */
+    --input: 30 30% 90%; /* Light cream input */
+    --ring: 25 80% 55%; /* Warm orange ring */
+    --chart-1: 30 60% 35%;
+    --chart-2: 25 80% 55%;
+    --chart-3: 30 40% 50%;
+    /* Dropdown specific variables */
+    --dropdown-background: 0 0% 100%;
+    --dropdown-foreground: 215 25% 20%;
+    --dropdown-border: 220 13% 88%;
+    --dropdown-input-background: 0 0% 96%;
+    --dropdown-input-foreground: 215 25% 20%;
+    --dropdown-input-border: 220 13% 91%;
+  }
+
+  .theme-coffee.dark {
+    --background: 30 20% 10%; /* Very dark brown */
+    --foreground: 30 25% 88%; /* Creamy off-white text */
+    --card: 30 22% 15%; /* Darker card background */
+    --card-foreground: 30 25% 88%;
+    --popover: 222 47% 11%; /* Standard dark popover */
+    --popover-foreground: 30 25% 88%; /* Creamy text for popover */
+    --primary: 30 40% 60%; /* Lighter, warm brown for primary */
+    --primary-foreground: 30 20% 10%; /* Dark text on primary */
+    --secondary: 30 25% 25%; /* Medium-dark brown for secondary */
+    --secondary-foreground: 30 25% 80%; /* Lighter text on secondary */
+    --muted: 30 20% 20%; /* Dark muted background */
+    --muted-foreground: 30 25% 65%; /* Muted creamy text */
+    --accent: 25 70% 65%; /* Slightly lighter warm orange */
+    --accent-foreground: 0 0% 0%; /* Black text on accent for contrast */
+    --destructive: 0 60% 45%;
+    --destructive-foreground: 0 0% 95%;
+    --border: 30 20% 30%; /* Muted dark brown border */
+    --input: 30 20% 20%; /* Dark input background */
+    --ring: 25 70% 65%; /* Lighter orange ring */
+    --chart-1: 30 40% 60%;
+    --chart-2: 25 70% 65%;
+    --chart-3: 30 30% 45%;
+    /* Dropdown specific variables */
+    --dropdown-background: 222 47% 11%;
+    --dropdown-foreground: 210 40% 98%;
+    --dropdown-border: 217 33% 22%;
+    --dropdown-input-background: 222 47% 15%;
+    --dropdown-input-foreground: 210 40% 98%;
+    --dropdown-input-border: 217 33% 25%;
+  }
+
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    
+    scroll-behavior: smooth;
+  }
+}
+    
+    
+
